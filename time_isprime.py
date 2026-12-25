@@ -21,7 +21,7 @@ def expr():
     log_riemann_ts = [math.log(t, 2) for t in riemann_ts]
     log_sympy_ts = [math.log(t, 2) for t in sympy_ts]
     log_ns = [math.log(n, 2) for n in ns]
-    plt.plot(log_ns, log_riemann_ts, label='log time of riemann miller')
+    plt.plot(log_ns, log_riemann_ts, label='log time of qin-sun 2026')
     plt.plot(log_ns, log_sympy_ts, label='log time of sympy')
     plt.xlabel('log n')
     plt.ylabel('log T')

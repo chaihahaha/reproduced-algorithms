@@ -1,6 +1,7 @@
 import math
 import sympy
 import random
+from qin_sun import qin_sun_isprime
 
 def fast_mod_exp(b, exp, m):
     res = 1
@@ -41,7 +42,7 @@ def sieve_primes(limit):
                 is_prime[j] = False
     return [p for p, prime in enumerate(is_prime) if prime]
 
-def is_prime_bach1993(n):
+def is_prime_bach1993_legacy(n):
     if n < 2:
         return False
     if n == 2:
@@ -75,17 +76,29 @@ def is_prime_bach1993(n):
             return False
     return True
 
+def is_prime_qin_sun_2026(n):
+    return qin_sun_isprime(n)
+
+
+def is_prime_bach1993(n):
+    return qin_sun_isprime(n)
+
+
+def is_prime_miller_riemann(n):
+    return qin_sun_isprime(n)
+
+
 def isprime_rand_test():
-    # 随机测试算法正确性
     max_n = 100000000
-    odd = [2*i + 1 for i in range(1,max_n)]
-    even = [2*i for i in range(1,max_n)]
+    for i in range(100):
+        n = random.randrange(3, max_n) | 1
+        assert sympy.isprime(n) == is_prime_qin_sun_2026(n)
     for i in range(10):
-        n = random.choice(odd)
-        assert sympy.isprime(n) == is_prime_bach1993(n)
-    
-    n = random.choice(even)
-    assert sympy.isprime(n) == is_prime_bach1993(n)
+        n = random.randrange(2, max_n) & ~1
+        assert sympy.isprime(n) == is_prime_qin_sun_2026(n)
+    for base in range(2, 30):
+        n = base ** 11
+        assert not is_prime_qin_sun_2026(n)
 
 def rand_bits(irrational, start, end):
     bits = []
